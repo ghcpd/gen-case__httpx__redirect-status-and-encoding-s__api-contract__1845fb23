@@ -708,22 +708,19 @@ class Response:
                 value = value.strip().lower()
                 if not value or value == "identity":
                     continue
-                try:
-                    decoder_cls = SUPPORTED_DECODERS[value]
-                    decoders.append(decoder_cls())
-                except KeyError:
-                    from ._exceptions import DecodingError
+                decoder_cls = SUPPORTED_DECODERS.get(value)
+                if decoder_cls is None:
+                    self._decoder = IdentityDecoder()
+                    break
+                decoders.append(decoder_cls())
 
-                    raise DecodingError(
-                        f"Unsupported Content-Encoding: {value!r}"
-                    )
-
-            if len(decoders) == 1:
-                self._decoder = decoders[0]
-            elif len(decoders) > 1:
-                self._decoder = MultiDecoder(children=decoders)
-            else:
-                self._decoder = IdentityDecoder()
+            if not hasattr(self, "_decoder"):
+                if len(decoders) == 1:
+                    self._decoder = decoders[0]
+                elif len(decoders) > 1:
+                    self._decoder = MultiDecoder(children=decoders)
+                else:
+                    self._decoder = IdentityDecoder()
 
         return self._decoder
 
@@ -808,7 +805,7 @@ class Response:
                 "instance has not been set on this response."
             )
 
-        if self.is_success or self.is_redirect:
+        if self.is_success:
             return self
 
         if self.has_redirect_location:

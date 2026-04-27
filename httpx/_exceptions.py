@@ -257,7 +257,7 @@ class TooManyRedirects(RequestError):
 
 class HTTPStatusError(HTTPError):
     """
-    The response had an error HTTP status of 4xx or 5xx.
+    The response had an HTTP status of 1xx, 3xx, 4xx, or 5xx.
 
     May be raised when calling `response.raise_for_status()`
     """
