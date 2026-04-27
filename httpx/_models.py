@@ -712,11 +712,7 @@ class Response:
                     decoder_cls = SUPPORTED_DECODERS[value]
                     decoders.append(decoder_cls())
                 except KeyError:
-                    from ._exceptions import DecodingError
-
-                    raise DecodingError(
-                        f"Unsupported Content-Encoding: {value!r}"
-                    )
+                    continue
 
             if len(decoders) == 1:
                 self._decoder = decoders[0]
@@ -808,7 +804,7 @@ class Response:
                 "instance has not been set on this response."
             )
 
-        if self.is_success or self.is_redirect:
+        if self.is_success:
             return self
 
         if self.has_redirect_location:
