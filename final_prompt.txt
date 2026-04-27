@@ -1,0 +1,62 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: encode/httpx
+- Local repo: /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo  (read & edit files here)
+- Docker container: bugbash-80a9f998  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Upgrading to latest httpx broke my redirect handling and response decoding
+
+Hi, I just upgraded httpx to the latest version and two things broke in my project:
+
+### Problem 1: Redirect responses no longer raise errors
+
+I have a workflow where I make requests with `allow_redirects=False` (or `follow_redirects=False`) and then call `raise_for_status()` on the response. Previously, a 3xx response would raise an error, which I catch and handle in my redirect logic. After the upgrade, `raise_for_status()` just silently returns on redirect responses. This completely broke my custom redirect handling pipeline — my tests are failing because the exception I depend on is never raised anymore.
+
+I rely on this behavior in my CI pipeline to validate redirect chains, and now all those checks are passing when they shouldn't be. Took me a while to track this down because everything *looks* fine on the surface, the response object is there, but the error just... doesn't happen.
+
+### Problem 2: Responses with unrecognized Content-Encoding now crash
+
+We have an internal API that sometimes returns responses with non-standard or malformed Content-Encoding headers. Before the upgrade, httpx would just give us the raw bytes back, which was fine — we handle the decoding ourselves downstream. Now it throws some kind of decoding error immediately when trying to read the response content. This is really disruptive because we can't even construct a response object with those headers anymore without it blowing up.
+
+I'm not sure if maybe this is related to some new dependency version? We're running Python 3.11 on Ubuntu 22.04, and I noticed there was a zlib update recently — could that be interfering with the encoding detection? Or maybe it's some new strictness in the charset/encoding handling?
+
+### Environment
+- Python 3.11.4
+- httpx latest (just upgraded today)
+- Ubuntu 22.04
+- Using httpx in a FastAPI project with some custom middleware
+
+Both issues appeared at the same time after the upgrade so I'm guessing they might be related to the same underlying change? Maybe something in how responses are parsed or validated got more strict?
+
+Any help would be appreciated, this is blocking our deployment.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-80a9f998 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-80a9f998 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-80a9f998 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

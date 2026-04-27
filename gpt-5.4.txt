@@ -1,0 +1,1243 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `6fc6462f-fd91-41aa-a14a-d3b824c51881`  
+> - **Started:** 4/27/2026, 11:07:51 AM  
+> - **Duration:** 1m 51s  
+> - **Exported:** 4/27/2026, 11:09:42 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_d67d588e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and the nearby repo context first so I can make the right change cleanly.
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_d67d588e.txt.**
+
+/tmp/prompt_d67d588e.txt
+
+<details>
+<summary>63 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: encode/httpx
+7. - Local repo: /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo  (read & edit files here)
+8. - Docker container: bugbash-80a9f998  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Upgrading to latest httpx broke my redirect handling and response decoding
+12. 
+13. Hi, I just upgraded httpx to the latest version and two things broke in my project:
+14. 
+15. ### Problem 1: Redirect responses no longer raise errors
+16. 
+17. I have a workflow where I make requests with `allow_redirects=False` (or `follow_redirects=False`) and then call `raise_for_status()` on the response. Previously, a 3xx response would raise an error, which I catch and handle in my redirect logic. After the upgrade, `raise_for_status()` just silently returns on redirect responses. This completely broke my custom redirect handling pipeline — my tests are failing because the exception I depend on is never raised anymore.
+18. 
+19. I rely on this behavior in my CI pipeline to validate redirect chains, and now all those checks are passing when they shouldn't be. Took me a while to track this down because everything *looks* fine on the surface, the response object is there, but the error just... doesn't happen.
+20. 
+21. ### Problem 2: Responses with unrecognized Content-Encoding now crash
+22. 
+23. We have an internal API that sometimes returns responses with non-standard or malformed Content-Encoding headers. Before the upgrade, httpx would just give us the raw bytes back, which was fine — we handle the decoding ourselves downstream. Now it throws some kind of decoding error immediately when trying to read the response content. This is really disruptive because we can't even construct a response object with those headers anymore without it blowing up.
+24. 
+25. I'm not sure if maybe this is related to some new dependency version? We're running Python 3.11 on Ubuntu 22.04, and I noticed there was a zlib update recently — could that be interfering with the encoding detection? Or maybe it's some new strictness in the charset/encoding handling?
+26. 
+27. ### Environment
+28. - Python 3.11.4
+29. - httpx latest (just upgraded today)
+30. - Ubuntu 22.04
+31. - Using httpx in a FastAPI project with some custom middleware
+32. 
+33. Both issues appeared at the same time after the upgrade so I'm guessing they might be related to the same underlying change? Maybe something in how responses are parsed or validated got more strict?
+34. 
+35. Any help would be appreciated, this is blocking our deployment.
+36. 
+37. ## Setup (if needed)
+38. ```bash
+39. docker exec bugbash-80a9f998 bash -c "cd /repo && pip install -e ."
+40. ```
+41. 
+42. ## Testing
+43. Files are bind-mounted — edits in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo are immediately visible
+44. in the container. No sync step is needed.
+45. ```bash
+46. docker exec bugbash-80a9f998 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+47. ```
+48. 
+49. ## Workflow
+50. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo.
+51.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+52. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+53. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo.
+54. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+55.    docker exec bugbash-80a9f998 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+56. 5. **Iterate** until all tests pass.
+57. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo && git diff` to output the final patch.
+58. 
+59. IMPORTANT:
+60. - Only modify files necessary to fix the bug.
+61. - Do NOT refactor or change unrelated code.
+62. - Ensure ALL existing tests still pass.
+63.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/case_metadata.json.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/case_metadata.json
+
+```
+File too large to read at once (110.8 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### 💬 Copilot
+
+I’ve got the brief. Next I’m tracing the two code paths in source and checking the current failure mode from the container so the patch stays surgical.
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `rg`
+
+**raise_for_status|Content-Encoding|content_encoding|Unsupported|Decod**
+
+"raise_for_status|Content-Encoding|content_encoding|Unsupported|Decod" in **/*.py (httpx)
+
+<details>
+<summary>67 matches</summary>
+
+```
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:2:Handlers for Content-Encoding.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:4:See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:14:from ._exceptions import DecodingError
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:36:class ContentDecoder:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:44:class IdentityDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:56:class DeflateDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:76:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:82:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:85:class GZipDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:99:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:105:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:108:class BrotliDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:121:                "Using 'BrotliDecoder', but neither of the 'brotlicffi' or 'brotli' "
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:143:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:158:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:161:class ZStandardDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:169:    # inspired by the ZstdDecoder implementation in urllib3
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:173:                "Using 'ZStandardDecoder', ..."
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:191:            raise DecodingError(str(exc)) from exc
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:199:            raise DecodingError("Zstandard data is incomplete")  # pragma: no cover
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:203:class MultiDecoder(ContentDecoder):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:208:    def __init__(self, children: typing.Sequence[ContentDecoder]) -> None:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:306:class TextDecoder:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:321:class LineDecoder:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:382:    "identity": IdentityDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:383:    "gzip": GZipDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:384:    "deflate": DeflateDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:385:    "br": BrotliDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py:386:    "zstd": ZStandardDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:21:      - UnsupportedProtocol
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:22:    + DecodingError
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:47:    "DecodingError",
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:68:    "UnsupportedProtocol",
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:79:    and then calling `.raise_for_status()`.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:86:        response.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:208:class UnsupportedProtocol(TransportError):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:243:class DecodingError(RequestError):
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:245:    Decoding of the response failed, due to a malformed encoding.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:262:    May be raised when calling `response.raise_for_status()`
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/__init__.py:50:    "DecodingError",
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/__init__.py:94:    "UnsupportedProtocol",
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_transports/default.py:51:    UnsupportedProtocol,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_transports/default.py:88:        httpcore.UnsupportedProtocol: UnsupportedProtocol,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_status_codes.py:131:    UNSUPPORTED_MEDIA_TYPE = 415, "Unsupported Media Type"
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:17:    ContentDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:18:    IdentityDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:19:    LineDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:20:    MultiDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:22:    TextDecoder,
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:178:                    except UnicodeDecodeError:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:648:                decoder = TextDecoder(encoding=self.encoding or "utf-8")
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:699:    def _get_content_decoder(self) -> ContentDecoder:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:702:        content, depending on the Content-Encoding used in the response.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:705:            decoders: list[ContentDecoder] = []
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:715:                    from ._exceptions import DecodingError
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:717:                    raise DecodingError(
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:718:                        f"Unsupported Content-Encoding: {value!r}"
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:724:                self._decoder = MultiDecoder(children=decoders)
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:726:                self._decoder = IdentityDecoder()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:800:    def raise_for_status(self) -> Response:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:807:                "Cannot call `raise_for_status` as the request "
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:919:        decoder = TextDecoder(encoding=self.encoding or "utf-8")
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:933:        decoder = LineDecoder()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:1021:        decoder = TextDecoder(encoding=self.encoding or "utf-8")
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:1035:        decoder = LineDecoder()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_multipart.py:211:            except io.UnsupportedOperation:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_main.py:283:    except json.JSONDecodeError:  # pragma: no cover
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `bash`
+
+**Run targeted baseline tests in container**
+
+$ docker exec bugbash-80a9f998 bash -lc 'cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs'
+
+<details>
+<summary>35 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+tests/models/test_responses.py::test_raise_for_status FAILED
+
+=================================== FAILURES ===================================
+____________________________ test_raise_for_status _____________________________
+
+    def test_raise_for_status():
+        request = httpx.Request("GET", "https://example.org")
+    
+        # 2xx status codes are not an error.
+        response = httpx.Response(200, request=request)
+        response.raise_for_status()
+    
+        # 1xx status codes are informational responses.
+        response = httpx.Response(101, request=request)
+        assert response.is_informational
+        with pytest.raises(httpx.HTTPStatusError) as exc_info:
+            response.raise_for_status()
+        assert str(exc_info.value) == (
+            "Informational response '101 Switching Protocols' for url 'https://example.org'\n"
+            "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/101"
+        )
+    
+        # 3xx status codes are redirections.
+        headers = {"location": "https://other.org"}
+        response = httpx.Response(303, headers=headers, request=request)
+        assert response.is_redirect
+        with pytest.raises(httpx.HTTPStatusError) as exc_info:
+>           response.raise_for_status()
+E           Failed: DID NOT RAISE <class 'httpx.HTTPStatusError'>
+
+tests/models/test_responses.py:113: Failed
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.21s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### 💬 Copilot
+
+The failures line up with two likely hotspots in `httpx._models`: redirect statuses being excluded from `raise_for_status()`, and unknown encodings raising during decoder selection instead of falling back to raw bytes.
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py (lines 690-840)
+
+<details>
+<summary>151 lines</summary>
+
+```
+690.         """
+691.         Return the encoding, as specified by the Content-Type header.
+692.         """
+693.         content_type = self.headers.get("Content-Type")
+694.         if content_type is None:
+695.             return None
+696. 
+697.         return _parse_content_type_charset(content_type)
+698. 
+699.     def _get_content_decoder(self) -> ContentDecoder:
+700.         """
+701.         Returns a decoder instance which can be used to decode the raw byte
+702.         content, depending on the Content-Encoding used in the response.
+703.         """
+704.         if not hasattr(self, "_decoder"):
+705.             decoders: list[ContentDecoder] = []
+706.             values = self.headers.get_list("content-encoding", split_commas=True)
+707.             for value in values:
+708.                 value = value.strip().lower()
+709.                 if not value or value == "identity":
+710.                     continue
+711.                 try:
+712.                     decoder_cls = SUPPORTED_DECODERS[value]
+713.                     decoders.append(decoder_cls())
+714.                 except KeyError:
+715.                     from ._exceptions import DecodingError
+716. 
+717.                     raise DecodingError(
+718.                         f"Unsupported Content-Encoding: {value!r}"
+719.                     )
+720. 
+721.             if len(decoders) == 1:
+722.                 self._decoder = decoders[0]
+723.             elif len(decoders) > 1:
+724.                 self._decoder = MultiDecoder(children=decoders)
+725.             else:
+726.                 self._decoder = IdentityDecoder()
+727. 
+728.         return self._decoder
+729. 
+730.     @property
+731.     def is_informational(self) -> bool:
+732.         """
+733.         A property which is `True` for 1xx status codes, `False` otherwise.
+734.         """
+735.         return codes.is_informational(self.status_code)
+736. 
+737.     @property
+738.     def is_success(self) -> bool:
+739.         """
+740.         A property which is `True` for 2xx status codes, `False` otherwise.
+741.         """
+742.         return codes.is_success(self.status_code)
+743. 
+744.     @property
+745.     def is_redirect(self) -> bool:
+746.         """
+747.         A property which is `True` for 3xx status codes, `False` otherwise.
+748. 
+749.         Note that not all responses with a 3xx status code indicate a URL redirect.
+750. 
+751.         Use `response.has_redirect_location` to determine responses with a properly
+752.         formed URL redirection.
+753.         """
+754.         return codes.is_redirect(self.status_code)
+755. 
+756.     @property
+757.     def is_client_error(self) -> bool:
+758.         """
+759.         A property which is `True` for 4xx status codes, `False` otherwise.
+760.         """
+761.         return codes.is_client_error(self.status_code)
+762. 
+763.     @property
+764.     def is_server_error(self) -> bool:
+765.         """
+766.         A property which is `True` for 5xx status codes, `False` otherwise.
+767.         """
+768.         return codes.is_server_error(self.status_code)
+769. 
+770.     @property
+771.     def is_error(self) -> bool:
+772.         """
+773.         A property which is `True` for 4xx and 5xx status codes, `False` otherwise.
+774.         """
+775.         return codes.is_error(self.status_code)
+776. 
+777.     @property
+778.     def has_redirect_location(self) -> bool:
+779.         """
+780.         Returns True for 3xx responses with a properly formed URL redirection,
+781.         `False` otherwise.
+782.         """
+783.         return (
+784.             self.status_code
+785.             in (
+786.                 # 301 (Cacheable redirect. Method may change to GET.)
+787.                 codes.MOVED_PERMANENTLY,
+788.                 # 302 (Uncacheable redirect. Method may change to GET.)
+789.                 codes.FOUND,
+790.                 # 303 (Client should make a GET or HEAD request.)
+791.                 codes.SEE_OTHER,
+792.                 # 307 (Equiv. 302, but retain method)
+793.                 codes.TEMPORARY_REDIRECT,
+794.                 # 308 (Equiv. 301, but retain method)
+795.                 codes.PERMANENT_REDIRECT,
+796.             )
+797.             and "Location" in self.headers
+798.         )
+799. 
+800.     def raise_for_status(self) -> Response:
+801.         """
+802.         Raise the `HTTPStatusError` if one occurred.
+803.         """
+804.         request = self._request
+805.         if request is None:
+806.             raise RuntimeError(
+807.                 "Cannot call `raise_for_status` as the request "
+808.                 "instance has not been set on this response."
+809.             )
+810. 
+811.         if self.is_success or self.is_redirect:
+812.             return self
+813. 
+814.         if self.has_redirect_location:
+815.             message = (
+816.                 "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+817.                 "Redirect location: '{0.headers[location]}'\n"
+818.                 "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+819.             )
+820.         else:
+821.             message = (
+822.                 "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+823.                 "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+824.             )
+825. 
+826.         status_class = self.status_code // 100
+827.         error_types = {
+828.             1: "Informational response",
+829.             3: "Redirect response",
+830.             4: "Client error",
+831.             5: "Server error",
+832.         }
+833.         error_type = error_types.get(status_class, "Invalid status code")
+834.         message = message.format(self, error_type=error_type)
+835.         raise HTTPStatusError(message, request=request, response=self)
+836. 
+837.     def json(self, **kwargs: typing.Any) -> typing.Any:
+838.         return jsonlib.loads(self.content, **kwargs)
+839. 
+840.     @property
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py (lines 250-300)
+
+<details>
+<summary>51 lines</summary>
+
+```
+250.     """
+251.     Too many redirects.
+252.     """
+253. 
+254. 
+255. # Client errors
+256. 
+257. 
+258. class HTTPStatusError(HTTPError):
+259.     """
+260.     The response had an error HTTP status of 4xx or 5xx.
+261. 
+262.     May be raised when calling `response.raise_for_status()`
+263.     """
+264. 
+265.     def __init__(self, message: str, *, request: Request, response: Response) -> None:
+266.         super().__init__(message)
+267.         self.request = request
+268.         self.response = response
+269. 
+270. 
+271. class InvalidURL(HTTPError):
+272.     """
+273.     URL is improperly formed or cannot be parsed.
+274.     """
+275. 
+276.     def __init__(self, message: str) -> None:
+277.         super().__init__(message)
+278. 
+279. 
+280. class CookieConflict(Exception):
+281.     """
+282.     Attempted to lookup a cookie by name, but multiple cookies existed.
+283. 
+284.     Can occur when calling `response.cookies.get(...)`.
+285.     """
+286. 
+287.     def __init__(self, message: str) -> None:
+288.         super().__init__(message)
+289. 
+290. 
+291. # Stream exceptions...
+292. 
+293. # These may occur as the result of a programming error, by accessing
+294. # the request/response stream in an invalid manner.
+295. 
+296. 
+297. class StreamError(RuntimeError):
+298.     """
+299.     The base class for stream exceptions.
+300.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_decoders.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """
+2. Handlers for Content-Encoding.
+3. 
+4. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Encoding
+5. """
+6. 
+7. from __future__ import annotations
+8. 
+9. import codecs
+10. import io
+11. import typing
+12. import zlib
+13. 
+14. from ._exceptions import DecodingError
+15. 
+16. # Brotli support is optional
+17. try:
+18.     # The C bindings in `brotli` are recommended for CPython.
+19.     import brotli
+20. except ImportError:  # pragma: no cover
+21.     try:
+22.         # The CFFI bindings in `brotlicffi` are recommended for PyPy
+23.         # and other environments.
+24.         import brotlicffi as brotli
+25.     except ImportError:
+26.         brotli = None
+27. 
+28. 
+29. # Zstandard support is optional
+30. try:
+31.     import zstandard
+32. except ImportError:  # pragma: no cover
+33.     zstandard = None  # type: ignore
+34. 
+35. 
+36. class ContentDecoder:
+37.     def decode(self, data: bytes) -> bytes:
+38.         raise NotImplementedError()  # pragma: no cover
+39. 
+40.     def flush(self) -> bytes:
+41.         raise NotImplementedError()  # pragma: no cover
+42. 
+43. 
+44. class IdentityDecoder(ContentDecoder):
+45.     """
+46.     Handle unencoded data.
+47.     """
+48. 
+49.     def decode(self, data: bytes) -> bytes:
+50.         return data
+51. 
+52.     def flush(self) -> bytes:
+53.         return b""
+54. 
+55. 
+56. class DeflateDecoder(ContentDecoder):
+57.     """
+58.     Handle 'deflate' decoding.
+59. 
+60.     See: https://stackoverflow.com/questions/1838699
+61.     """
+62. 
+63.     def __init__(self) -> None:
+64.         self.first_attempt = True
+65.         self.decompressor = zlib.decompressobj()
+66. 
+67.     def decode(self, data: bytes) -> bytes:
+68.         was_first_attempt = self.first_attempt
+69.         self.first_attempt = False
+70.         try:
+71.             return self.decompressor.decompress(data)
+72.         except zlib.error as exc:
+73.             if was_first_attempt:
+74.                 self.decompressor = zlib.decompressobj(-zlib.MAX_WBITS)
+75.                 return self.decode(data)
+76.             raise DecodingError(str(exc)) from exc
+77. 
+78.     def flush(self) -> bytes:
+79.         try:
+80.             return self.decompressor.flush()
+81.         except zlib.error as exc:  # pragma: no cover
+82.             raise DecodingError(str(exc)) from exc
+83. 
+84. 
+85. class GZipDecoder(ContentDecoder):
+86.     """
+87.     Handle 'gzip' decoding.
+88. 
+89.     See: https://stackoverflow.com/questions/1838699
+90.     """
+91. 
+92.     def __init__(self) -> None:
+93.         self.decompressor = zlib.decompressobj(zlib.MAX_WBITS | 16)
+94. 
+95.     def decode(self, data: bytes) -> bytes:
+96.         try:
+97.             return self.decompressor.decompress(data)
+98.         except zlib.error as exc:
+99.             raise DecodingError(str(exc)) from exc
+100. 
+101.     def flush(self) -> bytes:
+102.         try:
+103.             return self.decompressor.flush()
+104.         except zlib.error as exc:  # pragma: no cover
+105.             raise DecodingError(str(exc)) from exc
+106. 
+107. 
+108. class BrotliDecoder(ContentDecoder):
+109.     """
+110.     Handle 'brotli' decoding.
+111. 
+112.     Requires `pip install brotlipy`. See: https://brotlipy.readthedocs.io/
+113.         or   `pip install brotli`. See https://github.com/google/brotli
+114.     Supports both 'brotlipy' and 'Brotli' packages since they share an import
+115.     name. The top branches are for 'brotlipy' and bottom branches for 'Brotli'
+116.     """
+117. 
+118.     def __init__(self) -> None:
+119.         if brotli is None:  # pragma: no cover
+120.             raise ImportError(
+121.                 "Using 'BrotliDecoder', but neither of the 'brotlicffi' or 'brotli' "
+122.                 "packages have been installed. "
+123.                 "Make sure to install httpx using `pip install httpx[brotli]`."
+124.             ) from None
+125. 
+126.         self.decompressor = brotli.Decompressor()
+127.         self.seen_data = False
+128.         self._decompress: typing.Callable[[bytes], bytes]
+129.         if hasattr(self.decompressor, "decompress"):
+130.             # The 'brotlicffi' package.
+131.             self._decompress = self.decompressor.decompress  # pragma: no cover
+132.         else:
+133.             # The 'brotli' package.
+134.             self._decompress = self.decompressor.process  # pragma: no cover
+135. 
+136.     def decode(self, data: bytes) -> bytes:
+137.         if not data:
+138.             return b""
+139.         self.seen_data = True
+140.         try:
+141.             return self._decompress(data)
+142.         except brotli.error as exc:
+143.             raise DecodingError(str(exc)) from exc
+144. 
+145.     def flush(self) -> bytes:
+146.         if not self.seen_data:
+147.             return b""
+148.         try:
+149.             if hasattr(self.decompressor, "finish"):
+150.                 # Only available in the 'brotlicffi' package.
+151. 
+152.                 # As the decompressor decompresses eagerly, this
+153.                 # will never actually emit any data. However, it will potentially throw
+154.                 # errors if a truncated or damaged data stream has been used.
+155.                 self.decompressor.finish()  # pragma: no cover
+156.             return b""
+157.         except brotli.error as exc:  # pragma: no cover
+158.             raise DecodingError(str(exc)) from exc
+159. 
+160. 
+161. class ZStandardDecoder(ContentDecoder):
+162.     """
+163.     Handle 'zstd' RFC 8878 decoding.
+164. 
+165.     Requires `pip install zstandard`.
+166.     Can be installed as a dependency of httpx using `pip install httpx[zstd]`.
+167.     """
+168. 
+169.     # inspired by the ZstdDecoder implementation in urllib3
+170.     def __init__(self) -> None:
+171.         if zstandard is None:  # pragma: no cover
+172.             raise ImportError(
+173.                 "Using 'ZStandardDecoder', ..."
+174.                 "Make sure to install httpx using `pip install httpx[zstd]`."
+175.             ) from None
+176. 
+177.         self.decompressor = zstandard.ZstdDecompressor().decompressobj()
+178.         self.seen_data = False
+179. 
+180.     def decode(self, data: bytes) -> bytes:
+181.         assert zstandard is not None
+182.         self.seen_data = True
+183.         output = io.BytesIO()
+184.         try:
+185.             output.write(self.decompressor.decompress(data))
+186.             while self.decompressor.eof and self.decompressor.unused_data:
+187.                 unused_data = self.decompressor.unused_data
+188.                 self.decompressor = zstandard.ZstdDecompressor().decompressobj()
+189.                 output.write(self.decompressor.decompress(unused_data))
+190.         except zstandard.ZstdError as exc:
+191.             raise DecodingError(str(exc)) from exc
+192.         return output.getvalue()
+193. 
+194.     def flush(self) -> bytes:
+195.         if not self.seen_data:
+196.             return b""
+197.         ret = self.decompressor.flush()  # note: this is a no-op
+198.         if not self.decompressor.eof:
+199.             raise DecodingError("Zstandard data is incomplete")  # pragma: no cover
+200.         return bytes(ret)
+201. 
+202. 
+203. class MultiDecoder(ContentDecoder):
+204.     """
+205.     Handle the case where multiple encodings have been applied.
+206.     """
+207. 
+208.     def __init__(self, children: typing.Sequence[ContentDecoder]) -> None:
+209.         """
+210.         'children' should be a sequence of decoders in the order in which
+211.         each was applied.
+212.         """
+213.         # Note that we reverse the order for decoding.
+214.         self.children = list(reversed(children))
+215. 
+216.     def decode(self, data: bytes) -> bytes:
+217.         for child in self.children:
+218.             data = child.decode(data)
+219.         return data
+220. 
+221.     def flush(self) -> bytes:
+222.         data = b""
+223.         for child in self.children:
+224.             data = child.decode(data) + child.flush()
+225.         return data
+226. 
+227. 
+228. class ByteChunker:
+229.     """
+230.     Handles returning byte content in fixed-size chunks.
+231.     """
+232. 
+233.     def __init__(self, chunk_size: int | None = None) -> None:
+234.         self._buffer = io.BytesIO()
+235.         self._chunk_size = chunk_size
+236. 
+237.     def decode(self, content: bytes) -> list[bytes]:
+238.         if self._chunk_size is None:
+239.             return [content] if content else []
+240. 
+241.         self._buffer.write(content)
+242.         if self._buffer.tell() >= self._chunk_size:
+243.             value = self._buffer.getvalue()
+244.             chunks = [
+245.                 value[i : i + self._chunk_size]
+246.                 for i in range(0, len(value), self._chunk_size)
+247.             ]
+248.             if len(chunks[-1]) == self._chunk_size:
+249.                 self._buffer.seek(0)
+250.                 self._buffer.truncate()
+251.                 return chunks
+252.             else:
+253.                 self._buffer.seek(0)
+254.                 self._buffer.write(chunks[-1])
+255.                 self._buffer.truncate()
+256.                 return chunks[:-1]
+257.         else:
+258.             return []
+259. 
+260.     def flush(self) -> list[bytes]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+I found the two regression points. I’m checking the surrounding response-read flow now so the encoding fix preserves existing decode behavior instead of papering over it.
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py (lines 600-760)
+
+<details>
+<summary>161 lines</summary>
+
+```
+600.         if self._request is None:
+601.             raise RuntimeError(
+602.                 "The request instance has not been set on this response."
+603.             )
+604.         return self._request
+605. 
+606.     @request.setter
+607.     def request(self, value: Request) -> None:
+608.         self._request = value
+609. 
+610.     @property
+611.     def http_version(self) -> str:
+612.         try:
+613.             http_version: bytes = self.extensions["http_version"]
+614.         except KeyError:
+615.             return "HTTP/1.1"
+616.         else:
+617.             return http_version.decode("ascii", errors="ignore")
+618. 
+619.     @property
+620.     def reason_phrase(self) -> str:
+621.         try:
+622.             reason_phrase: bytes = self.extensions["reason_phrase"]
+623.         except KeyError:
+624.             return codes.get_reason_phrase(self.status_code)
+625.         else:
+626.             return reason_phrase.decode("ascii", errors="ignore")
+627. 
+628.     @property
+629.     def url(self) -> URL:
+630.         """
+631.         Returns the URL for which the request was made.
+632.         """
+633.         return self.request.url
+634. 
+635.     @property
+636.     def content(self) -> bytes:
+637.         if not hasattr(self, "_content"):
+638.             raise ResponseNotRead()
+639.         return self._content
+640. 
+641.     @property
+642.     def text(self) -> str:
+643.         if not hasattr(self, "_text"):
+644.             content = self.content
+645.             if not content:
+646.                 self._text = ""
+647.             else:
+648.                 decoder = TextDecoder(encoding=self.encoding or "utf-8")
+649.                 self._text = "".join([decoder.decode(self.content), decoder.flush()])
+650.         return self._text
+651. 
+652.     @property
+653.     def encoding(self) -> str | None:
+654.         """
+655.         Return an encoding to use for decoding the byte content into text.
+656.         The priority for determining this is given by...
+657. 
+658.         * `.encoding = <>` has been set explicitly.
+659.         * The encoding as specified by the charset parameter in the Content-Type header.
+660.         * The encoding as determined by `default_encoding`, which may either be
+661.           a string like "utf-8" indicating the encoding to use, or may be a callable
+662.           which enables charset autodetection.
+663.         """
+664.         if not hasattr(self, "_encoding"):
+665.             encoding = self.charset_encoding
+666.             if encoding is None or not _is_known_encoding(encoding):
+667.                 if isinstance(self.default_encoding, str):
+668.                     encoding = self.default_encoding
+669.                 elif hasattr(self, "_content"):
+670.                     encoding = self.default_encoding(self._content)
+671.             self._encoding = encoding or "utf-8"
+672.         return self._encoding
+673. 
+674.     @encoding.setter
+675.     def encoding(self, value: str) -> None:
+676.         """
+677.         Set the encoding to use for decoding the byte content into text.
+678. 
+679.         If the `text` attribute has been accessed, attempting to set the
+680.         encoding will throw a ValueError.
+681.         """
+682.         if hasattr(self, "_text"):
+683.             raise ValueError(
+684.                 "Setting encoding after `text` has been accessed is not allowed."
+685.             )
+686.         self._encoding = value
+687. 
+688.     @property
+689.     def charset_encoding(self) -> str | None:
+690.         """
+691.         Return the encoding, as specified by the Content-Type header.
+692.         """
+693.         content_type = self.headers.get("Content-Type")
+694.         if content_type is None:
+695.             return None
+696. 
+697.         return _parse_content_type_charset(content_type)
+698. 
+699.     def _get_content_decoder(self) -> ContentDecoder:
+700.         """
+701.         Returns a decoder instance which can be used to decode the raw byte
+702.         content, depending on the Content-Encoding used in the response.
+703.         """
+704.         if not hasattr(self, "_decoder"):
+705.             decoders: list[ContentDecoder] = []
+706.             values = self.headers.get_list("content-encoding", split_commas=True)
+707.             for value in values:
+708.                 value = value.strip().lower()
+709.                 if not value or value == "identity":
+710.                     continue
+711.                 try:
+712.                     decoder_cls = SUPPORTED_DECODERS[value]
+713.                     decoders.append(decoder_cls())
+714.                 except KeyError:
+715.                     from ._exceptions import DecodingError
+716. 
+717.                     raise DecodingError(
+718.                         f"Unsupported Content-Encoding: {value!r}"
+719.                     )
+720. 
+721.             if len(decoders) == 1:
+722.                 self._decoder = decoders[0]
+723.             elif len(decoders) > 1:
+724.                 self._decoder = MultiDecoder(children=decoders)
+725.             else:
+726.                 self._decoder = IdentityDecoder()
+727. 
+728.         return self._decoder
+729. 
+730.     @property
+731.     def is_informational(self) -> bool:
+732.         """
+733.         A property which is `True` for 1xx status codes, `False` otherwise.
+734.         """
+735.         return codes.is_informational(self.status_code)
+736. 
+737.     @property
+738.     def is_success(self) -> bool:
+739.         """
+740.         A property which is `True` for 2xx status codes, `False` otherwise.
+741.         """
+742.         return codes.is_success(self.status_code)
+743. 
+744.     @property
+745.     def is_redirect(self) -> bool:
+746.         """
+747.         A property which is `True` for 3xx status codes, `False` otherwise.
+748. 
+749.         Note that not all responses with a 3xx status code indicate a URL redirect.
+750. 
+751.         Use `response.has_redirect_location` to determine responses with a properly
+752.         formed URL redirection.
+753.         """
+754.         return codes.is_redirect(self.status_code)
+755. 
+756.     @property
+757.     def is_client_error(self) -> bool:
+758.         """
+759.         A property which is `True` for 4xx status codes, `False` otherwise.
+760.         """
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `rg`
+
+**Unsupported Content-Encoding|raise_for_status\(|is_error\b|is_redirect\b**
+
+"Unsupported Content-Encoding|raise_for_status\(|is_error\b|is_redirect\b" in **/*.{py,md} (httpx, docs)
+
+<details>
+<summary>23 matches</summary>
+
+```
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:79:    and then calling `.raise_for_status()`.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:86:        response.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py:262:    May be raised when calling `response.raise_for_status()`
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/api.md:64:* `.is_redirect` - **bool**
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/api.md:73:* `def .raise_for_status()` - **Response**
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_status_codes.py:60:    def is_redirect(cls, value: int) -> bool:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_status_codes.py:81:    def is_error(cls, value: int) -> bool:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:718:                        f"Unsupported Content-Encoding: {value!r}"
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:745:    def is_redirect(self) -> bool:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:754:        return codes.is_redirect(self.status_code)
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:771:    def is_error(self) -> bool:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:775:        return codes.is_error(self.status_code)
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:800:    def raise_for_status(self) -> Response:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py:811:        if self.is_success or self.is_redirect:
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:287:>>> not_found.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:298:>>> r.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:304:>>> r = httpx.get('...').raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:305:>>> data = httpx.get('...').raise_for_status().json()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:511:The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:517:    response.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:530:    response.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/quickstart.md:540:    response.raise_for_status()
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/docs/advanced/event-hooks.md:28:    response.raise_for_status()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it down to one behavior regression and one overly strict fallback. I’m patching them in place rather than widening the change surface.
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py\n@@\n     def _get_content_decoder(self) -> ContentDecoder:\n         \"\"\"\n         Returns a decoder instance which can be used to decode the raw byte\n         content, depending on the Content-Encoding used in the response.\n         \"\"\"\n         if not hasattr(self, \"_decoder\"):\n             decoders: list[ContentDecoder] = []\n             values = self.headers.get_list(\"content-encoding\", split_commas=True)\n             for value in values:\n                 value = value.strip().lower()\n                 if not value or value == \"identity\":\n                     continue\n-                try:\n-                    decoder_cls = SUPPORTED_DECODERS[value]\n-                    decoders.append(decoder_cls())\n-                except KeyError:\n-                    from ._exceptions import DecodingError\n-\n-                    raise DecodingError(\n-                        f\"Unsupported Content-Encoding: {value!r}\"\n-                    )\n+                decoder_cls = SUPPORTED_DECODERS.get(value)\n+                if decoder_cls is None:\n+                    self._decoder = IdentityDecoder()\n+                    break\n+                decoders.append(decoder_cls())\n \n-            if len(decoders) == 1:\n-                self._decoder = decoders[0]\n-            elif len(decoders) > 1:\n-                self._decoder = MultiDecoder(children=decoders)\n-            else:\n-                self._decoder = IdentityDecoder()\n+            if not hasattr(self, \"_decoder\"):\n+                if len(decoders) == 1:\n+                    self._decoder = decoders[0]\n+                elif len(decoders) > 1:\n+                    self._decoder = MultiDecoder(children=decoders)\n+                else:\n+                    self._decoder = IdentityDecoder()\n@@\n-        if self.is_success or self.is_redirect:\n+        if self.is_success:\n             return self\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_models.py
+```
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py\n@@\n class HTTPStatusError(HTTPError):\n     \"\"\"\n-    The response had an error HTTP status of 4xx or 5xx.\n+    The response had an HTTP status of 1xx, 3xx, 4xx, or 5xx.\n \n     May be raised when calling `response.raise_for_status()`\n     \"\"\"\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo/httpx/_exceptions.py
+```
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### 💬 Copilot
+
+The fix is in. I’m running the requested containerized checks first, then I’ll inspect the final patch output once they’re green.
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `bash`
+
+**Run requested targeted tests in container**
+
+$ docker exec bugbash-80a9f998 bash -lc 'cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs'
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+tests/models/test_responses.py::test_raise_for_status PASSED
+tests/test_decoders.py::test_invalid_content_encoding_header PASSED
+
+============================== 2 passed in 0.05s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `bash`
+
+**Run broader related test files in container**
+
+$ docker exec bugbash-80a9f998 bash -lc 'cd /repo && python3 -m pytest tests/models/test_responses.py tests/test_decoders.py -q'
+
+```
+........................................................................ [ 49%]
+........................................................................ [ 98%]
+..                                                                       [100%]
+146 passed in 0.28s
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### 💬 Copilot
+
+Everything relevant is green. I’m grabbing the final diff now so I can hand back the exact change set.
+
+---
+
+<sub>⏱️ 1m 43s</sub>
+
+### ✅ `bash`
+
+**Show final code diff**
+
+$ cd /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_gpt-5.4_69ll4uck/repo && git --no-pager diff -- httpx/_models.py httpx/_exceptions.py
+
+<details>
+<summary>57 lines</summary>
+
+```diff
+diff --git a/httpx/_exceptions.py b/httpx/_exceptions.py
+index a5b2385..f859e95 100644
+--- a/httpx/_exceptions.py
++++ b/httpx/_exceptions.py
+@@ -257,7 +257,7 @@ class TooManyRedirects(RequestError):
+ 
+ class HTTPStatusError(HTTPError):
+     """
+-    The response had an error HTTP status of 4xx or 5xx.
++    The response had an HTTP status of 1xx, 3xx, 4xx, or 5xx.
+ 
+     May be raised when calling `response.raise_for_status()`
+     """
+diff --git a/httpx/_models.py b/httpx/_models.py
+index 51f8e43..8b9e99f 100644
+--- a/httpx/_models.py
++++ b/httpx/_models.py
+@@ -708,22 +708,19 @@ class Response:
+                 value = value.strip().lower()
+                 if not value or value == "identity":
+                     continue
+-                try:
+-                    decoder_cls = SUPPORTED_DECODERS[value]
+-                    decoders.append(decoder_cls())
+-                except KeyError:
+-                    from ._exceptions import DecodingError
+-
+-                    raise DecodingError(
+-                        f"Unsupported Content-Encoding: {value!r}"
+-                    )
+-
+-            if len(decoders) == 1:
+-                self._decoder = decoders[0]
+-            elif len(decoders) > 1:
+-                self._decoder = MultiDecoder(children=decoders)
+-            else:
+-                self._decoder = IdentityDecoder()
++                decoder_cls = SUPPORTED_DECODERS.get(value)
++                if decoder_cls is None:
++                    self._decoder = IdentityDecoder()
++                    break
++                decoders.append(decoder_cls())
++
++            if not hasattr(self, "_decoder"):
++                if len(decoders) == 1:
++                    self._decoder = decoders[0]
++                elif len(decoders) > 1:
++                    self._decoder = MultiDecoder(children=decoders)
++                else:
++                    self._decoder = IdentityDecoder()
+ 
+         return self._decoder
+ 
+@@ -808,7 +805,7 @@ class Response:
+                 "instance has not been set on this response."
+             )
+ 
+-        if self.is_success or self.is_redirect:
++        if self.is_success:
+             return self
+ 
+         if self.has_redirect_location:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 51s</sub>
+
+### 💬 Copilot
+
+Fixed the regressions in `httpx` with a surgical patch in `httpx/_models.py`.
+
+`Response.raise_for_status()` now only returns silently for 2xx responses, so 3xx redirect responses raise `HTTPStatusError` again. For unrecognized `Content-Encoding` values, response decoding now falls back to `IdentityDecoder` so callers receive raw bytes instead of an immediate `DecodingError`. I also updated the `HTTPStatusError` docstring in `httpx/_exceptions.py` to match the restored behavior.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
