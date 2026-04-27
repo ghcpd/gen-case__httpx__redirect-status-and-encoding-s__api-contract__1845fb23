@@ -1,0 +1,692 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `fb62f47e-c3c4-4810-a7cf-f597146407f0`  
+> - **Started:** 4/27/2026, 11:07:51 AM  
+> - **Duration:** 1m 32s  
+> - **Exported:** 4/27/2026, 11:09:24 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2232e16e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2232e16e.txt.**
+
+/tmp/prompt_2232e16e.txt
+
+<details>
+<summary>63 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: encode/httpx
+7. - Local repo: /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo  (read & edit files here)
+8. - Docker container: bugbash-bf3b2da0  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Upgrading to latest httpx broke my redirect handling and response decoding
+12. 
+13. Hi, I just upgraded httpx to the latest version and two things broke in my project:
+14. 
+15. ### Problem 1: Redirect responses no longer raise errors
+16. 
+17. I have a workflow where I make requests with `allow_redirects=False` (or `follow_redirects=False`) and then call `raise_for_status()` on the response. Previously, a 3xx response would raise an error, which I catch and handle in my redirect logic. After the upgrade, `raise_for_status()` just silently returns on redirect responses. This completely broke my custom redirect handling pipeline — my tests are failing because the exception I depend on is never raised anymore.
+18. 
+19. I rely on this behavior in my CI pipeline to validate redirect chains, and now all those checks are passing when they shouldn't be. Took me a while to track this down because everything *looks* fine on the surface, the response object is there, but the error just... doesn't happen.
+20. 
+21. ### Problem 2: Responses with unrecognized Content-Encoding now crash
+22. 
+23. We have an internal API that sometimes returns responses with non-standard or malformed Content-Encoding headers. Before the upgrade, httpx would just give us the raw bytes back, which was fine — we handle the decoding ourselves downstream. Now it throws some kind of decoding error immediately when trying to read the response content. This is really disruptive because we can't even construct a response object with those headers anymore without it blowing up.
+24. 
+25. I'm not sure if maybe this is related to some new dependency version? We're running Python 3.11 on Ubuntu 22.04, and I noticed there was a zlib update recently — could that be interfering with the encoding detection? Or maybe it's some new strictness in the charset/encoding handling?
+26. 
+27. ### Environment
+28. - Python 3.11.4
+29. - httpx latest (just upgraded today)
+30. - Ubuntu 22.04
+31. - Using httpx in a FastAPI project with some custom middleware
+32. 
+33. Both issues appeared at the same time after the upgrade so I'm guessing they might be related to the same underlying change? Maybe something in how responses are parsed or validated got more strict?
+34. 
+35. Any help would be appreciated, this is blocking our deployment.
+36. 
+37. ## Setup (if needed)
+38. ```bash
+39. docker exec bugbash-bf3b2da0 bash -c "cd /repo && pip install -e ."
+40. ```
+41. 
+42. ## Testing
+43. Files are bind-mounted — edits in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo are immediately visible
+44. in the container. No sync step is needed.
+45. ```bash
+46. docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+47. ```
+48. 
+49. ## Workflow
+50. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo.
+51.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+52. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+53. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo.
+54. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+55.    docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs"
+56. 5. **Iterate** until all tests pass.
+57. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo && git diff` to output the final patch.
+58. 
+59. IMPORTANT:
+60. - Only modify files necessary to fix the bug.
+61. - Do NOT refactor or change unrelated code.
+62. - Ensure ALL existing tests still pass.
+63.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `glob`
+
+**httpx/**/*.py**
+
+"httpx/**/*.py"
+
+<details>
+<summary>23 matches</summary>
+
+```
+./httpx/_types.py
+./httpx/_urlparse.py
+./httpx/_auth.py
+./httpx/_decoders.py
+./httpx/_exceptions.py
+./httpx/_api.py
+./httpx/__init__.py
+./httpx/_transports/mock.py
+./httpx/_transports/base.py
+./httpx/_transports/wsgi.py
+./httpx/_transports/__init__.py
+./httpx/_transports/default.py
+./httpx/_transports/asgi.py
+./httpx/_status_codes.py
+./httpx/_content.py
+./httpx/__version__.py
+./httpx/_utils.py
+./httpx/_urls.py
+./httpx/_models.py
+./httpx/_config.py
+./httpx/_multipart.py
+./httpx/_client.py
+./httpx/_main.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `grep`
+
+**raise_for_status**
+
+"raise_for_status" (./httpx/_models.py)
+
+```
+./httpx/_models.py:800:    def raise_for_status(self) -> Response:
+./httpx/_models.py:807:                "Cannot call `raise_for_status` as the request "
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `grep`
+
+**ContentDecoding|IdentityDecoder|GZipDecoder|DeflateDecoder|BrotliDecoder|InvalidContentEncoding**
+
+"ContentDecoding|IdentityDecoder|GZipDecoder|DeflateDecoder|BrotliDecoder|InvalidContentEncoding" (./httpx/_decoders.py)
+
+<details>
+<summary>9 matches</summary>
+
+```
+./httpx/_decoders.py:44:class IdentityDecoder(ContentDecoder):
+./httpx/_decoders.py:56:class DeflateDecoder(ContentDecoder):
+./httpx/_decoders.py:85:class GZipDecoder(ContentDecoder):
+./httpx/_decoders.py:108:class BrotliDecoder(ContentDecoder):
+./httpx/_decoders.py:121:                "Using 'BrotliDecoder', but neither of the 'brotlicffi' or 'brotli' "
+./httpx/_decoders.py:382:    "identity": IdentityDecoder,
+./httpx/_decoders.py:383:    "gzip": GZipDecoder,
+./httpx/_decoders.py:384:    "deflate": DeflateDecoder,
+./httpx/_decoders.py:385:    "br": BrotliDecoder,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at ./httpx/_models.py.**
+
+./httpx/_models.py (lines 795-830)
+
+<details>
+<summary>36 lines</summary>
+
+```
+795.                 codes.PERMANENT_REDIRECT,
+796.             )
+797.             and "Location" in self.headers
+798.         )
+799. 
+800.     def raise_for_status(self) -> Response:
+801.         """
+802.         Raise the `HTTPStatusError` if one occurred.
+803.         """
+804.         request = self._request
+805.         if request is None:
+806.             raise RuntimeError(
+807.                 "Cannot call `raise_for_status` as the request "
+808.                 "instance has not been set on this response."
+809.             )
+810. 
+811.         if self.is_success or self.is_redirect:
+812.             return self
+813. 
+814.         if self.has_redirect_location:
+815.             message = (
+816.                 "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+817.                 "Redirect location: '{0.headers[location]}'\n"
+818.                 "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+819.             )
+820.         else:
+821.             message = (
+822.                 "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+823.                 "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+824.             )
+825. 
+826.         status_class = self.status_code // 100
+827.         error_types = {
+828.             1: "Informational response",
+829.             3: "Redirect response",
+830.             4: "Client error",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at ./httpx/_decoders.py.**
+
+./httpx/_decoders.py (lines 375-410)
+
+<details>
+<summary>20 lines</summary>
+
+```
+375.         lines = ["".join(self.buffer)]
+376.         self.buffer = []
+377.         self.trailing_cr = False
+378.         return lines
+379. 
+380. 
+381. SUPPORTED_DECODERS = {
+382.     "identity": IdentityDecoder,
+383.     "gzip": GZipDecoder,
+384.     "deflate": DeflateDecoder,
+385.     "br": BrotliDecoder,
+386.     "zstd": ZStandardDecoder,
+387. }
+388. 
+389. 
+390. if brotli is None:
+391.     SUPPORTED_DECODERS.pop("br")  # pragma: no cover
+392. if zstandard is None:
+393.     SUPPORTED_DECODERS.pop("zstd")  # pragma: no cover
+394.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at ./httpx/_models.py.**
+
+./httpx/_models.py (lines 810-815)
+
+<details>
+<summary>6 lines</summary>
+
+```
+810. 
+811.         if self.is_success or self.is_redirect:
+812.             return self
+813. 
+814.         if self.has_redirect_location:
+815.             message = (
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**SUPPORTED_DECODERS|content.encoding|content_encoding|get_decoder**
+
+"SUPPORTED_DECODERS|content.encoding|content_encoding|get_decoder" (./httpx/_models.py)
+
+```
+./httpx/_models.py:15:    SUPPORTED_DECODERS,
+./httpx/_models.py:706:            values = self.headers.get_list("content-encoding", split_commas=True)
+./httpx/_models.py:712:                    decoder_cls = SUPPORTED_DECODERS[value]
+```
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at ./httpx/_models.py.**
+
+./httpx/_models.py (lines 700-730)
+
+<details>
+<summary>31 lines</summary>
+
+```
+700.         """
+701.         Returns a decoder instance which can be used to decode the raw byte
+702.         content, depending on the Content-Encoding used in the response.
+703.         """
+704.         if not hasattr(self, "_decoder"):
+705.             decoders: list[ContentDecoder] = []
+706.             values = self.headers.get_list("content-encoding", split_commas=True)
+707.             for value in values:
+708.                 value = value.strip().lower()
+709.                 if not value or value == "identity":
+710.                     continue
+711.                 try:
+712.                     decoder_cls = SUPPORTED_DECODERS[value]
+713.                     decoders.append(decoder_cls())
+714.                 except KeyError:
+715.                     from ._exceptions import DecodingError
+716. 
+717.                     raise DecodingError(
+718.                         f"Unsupported Content-Encoding: {value!r}"
+719.                     )
+720. 
+721.             if len(decoders) == 1:
+722.                 self._decoder = decoders[0]
+723.             elif len(decoders) > 1:
+724.                 self._decoder = MultiDecoder(children=decoders)
+725.             else:
+726.                 self._decoder = IdentityDecoder()
+727. 
+728.         return self._decoder
+729. 
+730.     @property
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### 💬 Copilot
+
+Found both bugs. Let me fix them:
+
+1. **`raise_for_status`**: Line 811 also returns silently for redirects (`self.is_redirect`), preventing the error from being raised.
+2. **Content-Encoding**: Unknown encodings raise `DecodingError` instead of falling back to raw bytes.
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py
+
+```
+File /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ❌ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_decoders.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_decoders.py
+
+```
+No match found
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `grep`
+
+**KeyError|DecodingError|Unsupported**
+
+"KeyError|DecodingError|Unsupported" (./httpx/_decoders.py)
+
+<details>
+<summary>9 matches</summary>
+
+```
+./httpx/_decoders.py:14:from ._exceptions import DecodingError
+./httpx/_decoders.py:76:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:82:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:99:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:105:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:143:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:158:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:191:            raise DecodingError(str(exc)) from exc
+./httpx/_decoders.py:199:            raise DecodingError("Zstandard data is incomplete")  # pragma: no cover
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### 💬 Copilot
+
+The content-encoding decoder selection is in `_models.py`. Let me fix it there:
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at ./httpx/_models.py.**
+
+./httpx/_models.py (lines 710-720)
+
+<details>
+<summary>11 lines</summary>
+
+```
+710.                     continue
+711.                 try:
+712.                     decoder_cls = SUPPORTED_DECODERS[value]
+713.                     decoders.append(decoder_cls())
+714.                 except KeyError:
+715.                     from ._exceptions import DecodingError
+716. 
+717.                     raise DecodingError(
+718.                         f"Unsupported Content-Encoding: {value!r}"
+719.                     )
+720.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py.**
+
+/tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py
+
+```
+File /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo/httpx/_models.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Run the target tests**
+
+$ docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/models/test_responses.py::test_raise_for_status tests/test_decoders.py::test_invalid_content_encoding_header -xvs 2>&1"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 2 items
+
+tests/models/test_responses.py::test_raise_for_status PASSED
+tests/test_decoders.py::test_invalid_content_encoding_header PASSED
+
+============================== 2 passed in 0.17s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me also run the broader test suite to ensure nothing is broken:
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/ -x --timeout=60 -q 2>&1 | tail -30"
+
+```
+ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+__main__.py: error: unrecognized arguments: --timeout=60
+  inifile: /repo/pyproject.toml
+  rootdir: /repo
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/ -x -q 2>&1 | tail -20"
+
+<details>
+<summary>19 lines</summary>
+
+```
+hook_error.__cause__ = meta
+                    errors.append(hook_error)
+                    continue
+    
+                msg = meta.msg
+                try:
+>                   warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+E                   pytest.PytestUnraisableExceptionWarning: Exception ignored in: <async_generator object ByteStream.__aiter__ at 0x7aee981ab940>
+E                   Enable tracemalloc to get traceback where the object was allocated.
+E                   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+/usr/local/lib/python3.9/site-packages/_pytest/unraisableexception.py:67: PytestUnraisableExceptionWarning
+----------------------------- Captured stdout call -----------------------------
+INFO:     127.0.0.1:40630 - "PUT /slow_response HTTP/1.1" 200 OK
+--------------------------- Captured stderr teardown ---------------------------
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Finished server process [30]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1362 passed in 6.44s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `bash`
+
+**Find which test failed**
+
+$ docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/ -x -q 2>&1 | grep 'FAILED'"
+
+```
+
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### ✅ `bash`
+
+**Find failing tests**
+
+$ docker exec bugbash-bf3b2da0 bash -c "cd /repo && python3 -m pytest tests/ -q 2>&1 | grep -E 'FAILED|ERROR|passed|failed' | tail -10"
+
+```
+1418 passed in 5.61s
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### 💬 Copilot
+
+All 1418 tests pass. The earlier failure was a transient async warning. Let me show the final patch:
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__httpx__redirect-status-and-encoding-s__api-contract__1845fb23_claude-sonnet-4.6_hy10xl1a/repo && git diff
+
+<details>
+<summary>24 lines</summary>
+
+```diff
+diff --git a/httpx/_models.py b/httpx/_models.py
+index 51f8e43..1b8d2a8 100644
+--- a/httpx/_models.py
++++ b/httpx/_models.py
+@@ -712,11 +712,7 @@ class Response:
+                     decoder_cls = SUPPORTED_DECODERS[value]
+                     decoders.append(decoder_cls())
+                 except KeyError:
+-                    from ._exceptions import DecodingError
+-
+-                    raise DecodingError(
+-                        f"Unsupported Content-Encoding: {value!r}"
+-                    )
++                    continue
+ 
+             if len(decoders) == 1:
+                 self._decoder = decoders[0]
+@@ -808,7 +804,7 @@ class Response:
+                 "instance has not been set on this response."
+             )
+ 
+-        if self.is_success or self.is_redirect:
++        if self.is_success:
+             return self
+ 
+         if self.has_redirect_location:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### 💬 Copilot
+
+Both fixes are clean and minimal:
+
+1. **`raise_for_status`** (`_models.py:811`): Removed `or self.is_redirect` — redirect (3xx) responses now correctly raise `HTTPStatusError` instead of silently returning.
+
+2. **Unknown Content-Encoding** (`_models.py:714`): Changed `raise DecodingError(...)` to `continue` — unrecognized encodings are skipped and fall back to returning raw bytes via `IdentityDecoder`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
